@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   api:
     build: ./backend
@@ -11,11 +9,12 @@ services:
       - /usr/src/app/node_modules
     depends_on:
       - db
+      - mongo
     environment:
-      - DB_HOST=db
-      - DB_USER=root
-      - DB_PASSWORD=root
-      - DB_NAME=app_db
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: app_db
     networks:
       - app-network
 
@@ -50,4 +49,3 @@ volumes:
 
 networks:
   app-network:
-

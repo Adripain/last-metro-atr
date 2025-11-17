@@ -12,7 +12,7 @@ const port = 3000;
 
 app.use(express.json());
 
-// Ajouter Swagger UI
+// Swagger UI
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // MySQL Config
@@ -71,6 +71,7 @@ function connectWithRetry() {
         });
       };
 
+      // ----------------------- CRUD -----------------------
 
       // CREATE
       app.post("/tasks", (req, res) => {
@@ -134,3 +135,6 @@ app.get("/", (req, res) => {
 app.listen(port, () => {
   console.log(`Serveur en ligne sur http://localhost:${port}`);
 });
+
+// 👉 Export de l'app pour Jest
+module.exports = app;
