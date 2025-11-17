@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: Last Metro API
+  description: API permettant de gérer des tâches et de logger les actions dans MySQL + MongoDB
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /:
+    get:
+      summary: Health check basique
+      description: Vérifie que l’API répond
+      responses:
+        '200':
+          description: OK
+
+  /tasks:
+    get:
+      summary: Récupérer toutes les tâches
+      responses:
+        '200':
+          description: Liste des tâches
+    post:
+      summary: Créer une nouvelle tâche
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+      responses:
+        '201':
+          description: Task créée
+
+  /tasks/{id}:
+    put:
+      summary: Modifier une tâche
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                completed:
+                  type: boolean
+      responses:
+        '200':
+          description: Task modifiée
+
+    delete:
+      summary: Supprimer une tâche
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Task supprimée
